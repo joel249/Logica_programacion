@@ -1,26 +1,24 @@
-"""
-def myagenda():
 
-    agenda ={ }
+"""def myagenda():#funcion
 
-    while True:
+    agenda ={ }#Diccionario vacio
 
+    while True:#bucle
+        print("\n--- Menú de la Agenda ---")
         print("1. Buscar contacto")
         print("2. Insertar contacto")
         print("3. Actualizar agenda")
         print("4. Eliminar contacto")
         print("5. Salir")
-    
-        option = input("Seleccione una opción (1-5): ")
-        match option:
-            case "1":
-                name = input("Ingrese el nombre para Buscar en la agenda: ")
-                if name in agenda:
-                    print(f"El número de {name} es {agenda[name]}")
-                else:
-                    print(f"El contacto {name} no se encuentra en la agenda.")
-            case "2":
-                while True :
+        
+        def buscar_contacto():
+            name = input("Ingrese el nombre para Buscar en la agenda: ")
+            if name in agenda:
+                print(f"El número de {name} es {agenda[name]}")
+            else:
+                print(f"El contacto {name} no se encuentra en la agenda.")
+        def insertar_contacto():
+            while True :
                     name = input("Ingrese el nombre para añadir a la agenda: ")
                     phone = input("Ingrese el número de telefono del nuevo contacto: ")
                     if phone.isdigit() and len(phone) > 0 and len(phone) <=9 :    
@@ -29,23 +27,52 @@ def myagenda():
                         break
                     else:
                         print("Número de teléfono inválido. Debe contener solo dígitos y tener entre 1 y 9 caracteres.")
+        def actualizar_contacto():
+            while True:            
+                    opcion= input("¿Desea actualizar  el nombre o el numero o salir? (1/2): ")
+                    match opcion:
+                            case "1":
+                                nombre= input("Ingrese el nombre del contacto a actualizar: ")
+                                if nombre in agenda:
+                                    nombre_nuevo= input("Ingrese el nuevo nombre del contacto: ")
+                                    agenda[nombre_nuevo]= agenda[nombre]
+                                    del agenda[nombre]
+                                    print(f"El contacto {nombre} ha sido actualizado a {nombre_nuevo}")
+
+                            case "2":
+                                name = input("Ingrese el nombre del contacto a actualizar: ")
+                                if name in agenda:
+                                    phone = input("Ingrese el nuevo número de teléfono: ")
+                                    agenda[name] = phone
+                                    print(f"El contacto {name} ha sido actualizado con el número {phone}")
+                                else:
+                                    print(f"El contacto {name} no se ha encontrado en la agenda")
+                            case "salir":
+                                print("Saliendo de la actualización de contactos.")
+                                break
+        def eliminar_contacto():
+            name = input("Ingrese el nombre del contacto a eliminar: ")
+            if name in agenda:
+                del agenda[name]
+                print(f"El contacto {name} ha sido eliminado de la agenda.")
+            else:
+                print(f"El contacto {name} no se encuentra en la agenda.")
+        def salir():
+            print("Saliendo de la agenda.")
+            
+
+        option = input("Seleccione una opción (1-5): ")
+        match option:
+            case "1":
+                buscar_contacto()
+            case "2":
+                insertar_contacto()
             case "3":
-                name = input("Ingrese el nombre del contacto: ")
-                phone = input("Ingrese el número de telefono actualizado del contacto: ")
-                if name in agenda:
-                    agenda[name]=phone
-                    print(f"El contacto {name} ha sido actializado con el número {phone}")
-                else:
-                    print(f"el contacto {name} no se ha encontrado en la agenda")
+                actualizar_contacto()
             case "4":
-                name = input("Ingrese el nombre del contacto a eliminar: ")
-                if name in agenda:
-                    del agenda[name]
-                    print(f"El contacto {name} ha sido eliminado de la agenda.")
-                else:
-                    print(f"El contacto {name} no se encuentra en la agenda.")
+                eliminar_contacto()
             case "5":
-                print("Saliendo de la agenda.")
+                salir()
                 break
             case _:
                 print("Opción no válida. Por favor, seleccione una opción del 1 al 5.")
@@ -56,30 +83,43 @@ myagenda()
 def agregar_numeros():
     
     numero=[]
-    for i in range(5):
+    def ingresar_numeros():
+        for i in range(5):
+            while True:
+                random_num= input("ingrese un numero: ")
+                if random_num.isdigit():
+                    numero.append(int(random_num))
+                    break
+                else:
+                    print("ingrese un numero x favor")
+    ingresar_numeros()
+    def mostrar_numeros():
         while True:
-            random_num= input("ingrese un numero: ")
-            if random_num.isdigit():
-                numero.append(int(random_num))
+            buscar=input("Ingrese el numero que quiere contar: ")
+            if buscar.isdigit():
+                buscar=int(buscar)
+                print(f"el numero {buscar} se repite {numero.count(buscar)} veces")
                 break
             else:
-                print("ingrese un numero x favor")
+                print("ingrese un numero valido")
+    mostrar_numeros()
     while True:
-       buscar=input("Ingrese el numero que quiere contar: ")
-       if buscar.isdigit():
-           buscar=int(buscar)
-           break
-       else:
-           print("ingrese un numero valido")
-    print(f"el numero {buscar} se repite {numero.count(buscar)} veces")
-agregar_numeros()  
+        respuesta=input("si quiere volver a contar la veces que se repite un numero ingrese 'si', si no ingrese 'no': ")
+        if respuesta=="si":
+            mostrar_numeros()
+        else:
+            print("gracias por usar el programa")
+            break
+
+agregar_numeros() 
 
 palabra= input("hola Ingrese un texto: ")
 
 sin_espacio= palabra.replace(" ","")
 contador = len(sin_espacio)
-print(f"La frase {palabra} tiene {contador} caracteres sin contar espacios") """
-"""import random
+print(f"La frase {palabra} tiene {contador} caracteres sin contar espacios") 
+
+import random
 import numpy as np
 #1
 #1.1
@@ -171,10 +211,10 @@ listita= lista.pop()
 print(listita)
 print(lista)
 #cola primero
-lista=[]
-lista.append(10)
-lista.append(20)
-lista.append(30)
+lista1=[]
+lista1.append(10)
+lista1.append(20)
+lista1.append(30)
 print(lista)
 listita= lista.pop(0)
 print(listita)
@@ -203,9 +243,16 @@ def fifo():
         else:
             rutas.append(option)
             print(f"se a agregado la ruta:{rutas[len(rutas)-1]}, ")
+fifo()
+
 def queue():
 
     rutas=[]
+    def mostrar_cola():   
+            if len(rutas)== 0 :
+                print("cola de impresion vacia")
+            else:
+                print(f"cola de impresion : {rutas}")
     while True:
         option=input("elige  las opciones: añadir documento, imprimir documento o salir: ")
         
@@ -214,19 +261,17 @@ def queue():
             break
         elif option=="imprimir":
             if len(rutas)>0:
-                print(f"se esta imprimiendo {rutas[0]}")
-                rutas.pop(0)
+                eliminado=rutas.pop(0)
+                print(f"se esta imprimiendo {eliminado}")
+                mostrar_cola()
             else:
-                print("No hay documentos para imprimir.")
+                mostrar_cola()
         elif option=="añadir":
             documento=input("ingrese el nombre del documento a añadir: ")
             rutas.append(documento)
             print(f"Se añadio el documento {rutas[len(rutas)-1]}")
-        
-        if len(rutas)== 0 :
-            print("cola de impresion vacia")
-        else:
-            print(f"cola de impresion : {rutas}")
+            mostrar_cola()
+    
 queue()
 
 def sumar(x):
@@ -238,6 +283,7 @@ o=sumar(n)
 print(o)
 print("Fuera de la función:", n)
 # clases
+
 
 class Persona:
     def __init__(self,nombre:str,apellido:str,edad:int,peso:float):
@@ -257,20 +303,22 @@ class stack:
         self.stack=[]
 
     def push(self):
-            item=input("Ingrese el elmento que desea agregar a la pila: ")
+            item=input("Ingrese el elemento que desea agregar a la pila: ")
             self.stack.append(item)
     def pop(self):
             if len(self.stack)==0:
                 print("La pila esta vacia, no se puede eliminar ningun elemento")
             else:
-                self.stack.pop()
-                print(f"{self.stack[-1]} ah sido eliminado de la pila")
+                eliminado=self.stack.pop()
+                print(f"{eliminado} ah sido eliminado de la pila")
     def count(self):
             print(f"La pila tiene {len(self.stack)} elementos") 
     def print(self):
-            print("Elementos en la pila:")
-            for elementoo in reversed(self.stack):
-                print(elementoo)
+            if len(self.stack)==0:
+                print("La pila esta vacia")
+            else:
+                for elementoo in reversed(self.stack):
+                    print(elementoo)
 mi_pila=stack()
 while True:
     print("1. Agregar elemento a la pila (push)")
@@ -371,108 +419,91 @@ if animal_tipo == "perro":
 
 elif animal_tipo == "gato":
     gato(nombre).sonido()      # Versión corta: crear + ejecutar sonido en 1 línea
-
+"""
 #ejercicio practicas de herencia
+lista_empleados=[]
 class empleado:
-    def __init__(self,nombre:str,apellido:str,sueldo:float):
+    def __init__(self,nombre:str,apellido:str,sueldo:float,departamento:str,id):
         self.nombre=nombre
         self.apellido=apellido
         self.sueldo=sueldo
-        self.lista_empleados=[]
+        self.departamento=departamento
+        self.id=id
     def presentar(self):
-        print(f"Empleado: {self.nombre} {self.apellido}, Sueldo: ${self.sueldo}")
-    def añadir_empleado(self,empleado:"empleado"):
-        self.lista_empleados.append(empleado)
-    def mostrar_empleados(self):
-        for intem in self.lista_empleados:
-            print(intem.nombre)
+        print(f"Empleado: {self.nombre} {self.apellido}, Sueldo: ${self.sueldo}, departamento: {self.departamento}")
+    def guardar_objeto(self):
+        lista_empleados.append(self)
+    
+    
+
 
 class jefe(empleado):
+    def opciones(self):
+        while True:
+                print("-Opciones jefe-")
+                print("1. Presentar jefe")
+                print("2. mostrar empleados")
+                print("-Salir-")
+
+                opcion=input("Seleccione una opción (1-2): ")
+                
+                if opcion =="1":
+                    self.presentar()#se usa self para llamar al metodo presentar de la misma clase
+                elif opcion =="2":
+                    self.mostrar_empleados()
+                elif opcion =="salir":
+                    print("Saliendo de las opciones del jefe.")
+                    break
     def coordinar(self):
         print(f"{self.nombre}, {self.apellido} esta coordinando todo los proyectos")
-class sub_jefe(empleado):
-    def __init__(self, nombre, apellido, sueldo,proyecto):
-        super().__init__( nombre, apellido, sueldo)
-        self.proyecto=proyecto
-    def sub_jefe_proyecto(self):
-        print(f"El sub jefe {self.nombre} {self.apellido} esta a cargo del proyecto {self.proyecto}")
-class programador(empleado):
-    def __init__(self, nombre, apellido, sueldo, lenguaje):
-        super().__init__( nombre, apellido, sueldo)
-        self.lenguaje=lenguaje
-    def mostrar_lenguaje(self):
-        print(f"El programador {self.nombre} {self.apellido} programa en {self.lenguaje}")
-    def añadir_empleado(self, empleado):
-        pass  # Los programadores no pueden añadir empleados
     def mostrar_empleados(self):
-        pass  # Los programadores no tienen empleados a mostrar
+        sub_jefe=[e for e in lista_empleados if e.departamento=="sub_jefe"]
 
-while True:
-    empleado_tipo = input("Ingrese el tipo de empleado (jefe/sub_jefe/programador) o 'salir' para terminar: ")
-    if empleado_tipo == "salir":
-        print("Saliendo del programa.")
-        break
-    nombre=input("Ingrese el nombre su nombre : ")
-    apellido=input("Ingrese el apellido : ")
-    sueldo=input("Ingrese el sueldo : ")
-    if empleado_tipo == "jefe":
-        emp=jefe(nombre,apellido,sueldo)
-        while True:
-            print("-Opciones jefe-")
-            print("1. Presentar jefe")
-            print("2. añadir empleado")
-            print("3. mostrar empleados")
-            print("-Salir-")
+        if len(sub_jefe)==0:
+            print("no hay empleados asignados")
+        else:
+            for e in sub_jefe:
+                print(f"- {e.nombre} {e.apellido} {e.sueldo} {e.proyecto}")
+    
 
-            opcion=input("Seleccione una opción (1-3): ")
-            
-            if opcion =="1":
-                emp.presentar()
-            elif opcion =="2":
-                nombre_empleado=input("Ingrese el nombre del empleado a añadir: ")
-                apellido_empleado=input("Ingrese el apellido del empleado a añadir: ")
-                sueldo_empleado=input("Ingrese el sueldo del empleado a añadir: ")  
-                proyecto_empleado=input("Ingrese el proyecto del empleado a añadir: ")
-                añadir_empleado=sub_jefe(nombre_empleado,apellido_empleado,sueldo_empleado,proyecto_empleado)
-                emp.añadir_empleado(añadir_empleado)
-            elif opcion =="3":
-                emp.mostrar_empleados()
-            elif opcion =="salir":
-                print("Saliendo de las opciones del jefe.")
-                break
-
-    elif empleado_tipo == "sub_jefe":
-        nombre_proyecto=input("Ingrese el nombre del proyecto: ")
-        emp=sub_jefe(nombre,apellido,sueldo,nombre_proyecto)
+class sub_jefe(empleado):
+    def __init__(self, nombre, apellido, sueldo, departamento,id,proyecto):
+        super().__init__( nombre, apellido, sueldo,departamento,id)
+        
+        self.proyecto=proyecto
+    def opciones(self):
         while True:
             print("-Opciones sub sub jefe-")
             print("1. Presentar sub jefe")
-            print("2. añadir empleado")
-            print("3. mostrar empleados")
-            print("4. mostrar proyecto")
+            print("2. mostrar empleados")
+            print("3. mostrar proyecto")
             print("-Salir-")
 
             opcion=input("Seleccione una opción (1-3): ")
             
             if opcion =="1":
-                emp.presentar()
+                self.presentar()
             elif opcion =="2":
-                nombre_empleado=input("Ingrese el nombre del empleado a añadir: ")
-                apellido_empleado=input("Ingrese el apellido del empleado a añadir: ")
-                sueldo_empleado=input("Ingrese el sueldo del empleado a añadir: ")  
-                lenguaje_programador=input("Ingrese el lenguaje del empleado programador a añadir: ")
-                añadir_empleado=programador(nombre_empleado,apellido_empleado,sueldo_empleado,lenguaje_programador)
-                emp.añadir_empleado(añadir_empleado)
+                self.mostrar_empleados()
             elif opcion =="3":
-                emp.mostrar_empleados()
-            elif opcion =="4":
-                emp.sub_jefe_proyecto()
+                self.sub_jefe_proyecto()
             elif opcion =="salir":
-                print("Saliendo de las opciones del jefe.")
+                print("Saliendo de las opciones del sub jefe.")
                 break
-    elif  empleado_tipo == "programador":
-        lenguaje=input("Ingrese el nombre de su lenguaje: ")
-        emp=programador(nombre,apellido,sueldo,lenguaje)
+    def sub_jefe_proyecto(self):
+        print(f"El sub jefe {self.nombre} {self.apellido} esta a cargo del proyecto: {self.proyecto}")
+    def mostrar_empleados(self):
+        programador=[e for e in lista_empleados if e.departamento=="programador"]
+        if len(programador)==0:
+            print("no hay empleados asignados")
+        else:
+            for e in programador:
+                print(f"- {e.nombre} {e.apellido} {e.sueldo} {e.lenguaje}")
+class programador(empleado):
+    def __init__(self, nombre, apellido, sueldo,departamento,id, lenguaje):
+        super().__init__( nombre, apellido, sueldo,departamento,id)
+        self.lenguaje=lenguaje
+    def opciones(self):
         while True:
             print("-Opciones programador-")
             print("1. Presentar programador")
@@ -482,13 +513,69 @@ while True:
             opcion=input("Seleccione una opción (1-3): ")
             
             if opcion =="1":
-                emp.presentar()
+                self.presentar()
             elif opcion =="2":
-                emp.mostrar_lenguaje()
+                self.mostrar_lenguaje()
             elif opcion =="salir":
-                print("Saliendo de las opciones del jefe.")
-                break"""
-"""try:
+                print("Saliendo de las opciones del programador.")
+                break
+    def mostrar_lenguaje(self):
+        print(f"El programador {self.nombre} {self.apellido} programa en {self.lenguaje}")
+##FUNCIONES PARA AGREGAR EMPLEADOS
+def agregar_empleado():
+        departamento=input("Ingrese el departamento(jefe/sub_jefe/programador): ")#nombre diferentes para tener varios objetos
+        nombre=input("Ingrese el nombre su nombre : ")
+        apellido=input("Ingrese el apellido : ")
+        sueldo=input("Ingrese el sueldo : ")
+        id=input("Ingrese su identificador: ")
+        return nombre,apellido,sueldo,departamento,id
+
+
+while True:
+    options=input(" elija las opciones(1-3): ")
+    print("1. AGREGAR UN EMPLEADO ")
+    print("2. INGRESAR AL SISTEMA ")
+    print("3. SALIR ")
+    if options=="1":
+        nombre,apellido,sueldo,departamento,id=agregar_empleado()#Desempaquetar los valores devueltos por la función
+        if departamento == "jefe":
+            identificador=jefe(nombre,apellido,sueldo,departamento,id)
+            identificador.guardar_objeto()
+            opciones_jefe=identificador.opciones()
+
+        elif departamento == "sub_jefe":
+            nombre_proyecto=input("Ingrese el nombre del proyecto: ")
+            identificador1=sub_jefe(nombre,apellido,sueldo,departamento,id,nombre_proyecto)
+            identificador1.guardar_objeto()
+            opciones_sub_jefe=identificador1.opciones()
+            
+        elif  departamento== "programador":
+            lenguaje=input("Ingrese el nombre de su lenguaje: ")
+            identificador2=programador(nombre,apellido,sueldo,departamento,id,lenguaje)
+            identificador2.guardar_objeto()
+            opciones_programador=identificador2.opciones()
+    elif options=="2":
+        
+        id_acceso=input("Ingrese su identificador para acceder al sistema: ")
+        for empleado in lista_empleados:
+            if empleado.id==id_acceso:
+                print(f"Bienvenido {empleado.nombre} {empleado.apellido} al sistema.")
+                empleado.opciones()
+                break
+        else:
+            print("Identificador no encontrado. Acceso denegado")
+           
+"""  id=input("Ingrese su identificador para acceder al sistema: ")
+        id_accesos=[e for e in lista_empleados if e.id==id]
+        if len(id_accesos)> 0:
+            empleado=id_accesos[0]
+            print(f"Bienvenido {empleado.nombre} {empleado.apellido} al sistema.")
+            empleado.opciones()
+        else :
+            print("Identificador no encontrado. Acceso denegado.")
+
+
+try:
     print([1,2,3][3])
 except Exception as e:
     print(f"se a producido un error:{type(e).__name__}",)
@@ -512,7 +599,7 @@ while True:
         
         
     except IndexError as e:
-        print(f"error:{e}")"""
+        print(f"error:{e}")
 while True:
         try:
             numero=int(input("ingrese un numero: "))
@@ -533,4 +620,4 @@ while True:
         except ZeroDivisionError as e:
             print(f"error:{e}")
         except IndexError as e:
-            print(f"error:{e}")
+            print(f"error:{e}")"""
